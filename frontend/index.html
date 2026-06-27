@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BFHL Hierarchy Processor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>BFHL Hierarchy Processor</h1>
+      <p>Enter node relationships and submit to build hierarchy insights.</p>
+    </header>
+
+    <section class="input-panel">
+      <label for="entries">Node list (one item per line):</label>
+      <textarea id="entries" placeholder="A->B\nA->C\nB->D"></textarea>
+      <div class="buttons">
+        <button id="submitBtn">Submit</button>
+        <button id="exampleBtn" class="secondary">Load example</button>
+      </div>
+      <div id="status" class="status"></div>
+    </section>
+
+    <section id="result" class="result hidden">
+      <div class="response-grid">
+        <div class="card">
+          <h2>Identity</h2>
+          <p><strong>User ID:</strong> <span id="userId"></span></p>
+          <p><strong>Email:</strong> <span id="emailId"></span></p>
+          <p><strong>College Roll:</strong> <span id="rollNumber"></span></p>
+        </div>
+
+        <div class="card">
+          <h2>Summary</h2>
+          <p><strong>Total trees:</strong> <span id="totalTrees"></span></p>
+          <p><strong>Total cycles:</strong> <span id="totalCycles"></span></p>
+          <p><strong>Largest tree root:</strong> <span id="largestRoot"></span></p>
+        </div>
+      </div>
+
+      <div class="response-grid">
+        <div class="card wide">
+          <h2>Hierarchies</h2>
+          <div id="hierarchies"></div>
+        </div>
+        <div class="card wide">
+          <h2>Invalid / Duplicate</h2>
+          <div class="badges">
+            <div>
+              <h3>Invalid Entries</h3>
+              <ul id="invalidEntries"></ul>
+            </div>
+            <div>
+              <h3>Duplicate Edges</h3>
+              <ul id="duplicateEdges"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
